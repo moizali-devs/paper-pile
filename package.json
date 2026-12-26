@@ -1,0 +1,37 @@
+{
+  "name": "paper-pile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "8,204 sheets of paper and one red card sort themselves into a filing wall as you scroll. Three.js, no physics at runtime.",
+  "author": "Moiz Ali",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5192 --strictPort",
+    "bake": "node bake/bake.mjs wide && node bake/bake.mjs tall",
+    "check": "node tools/check.mjs",
+    "perf": "node tools/perf.mjs",
+    "stills": "node tools/stills.mjs",
+    "media": "node tools/media.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/anybody": "^6.0.0",
+    "@fontsource-variable/hanken-grotesk": "^6.0.0",
+    "@fontsource/caveat": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "fontkit": "^3.1.1",
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 120
+  }
+}

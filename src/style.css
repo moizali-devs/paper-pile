@@ -1,0 +1,293 @@
+@import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+@import '@fontsource/caveat/latin-700.css';
+:root {
+  --blue: #1f5cff;
+  --deep: #0b2fae;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  background: var(--blue);
+}
+body {
+  font:
+    500 19px/1.4 'Hanken Grotesk Variable',
+    system-ui,
+    sans-serif;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1,
+h2 {
+  font-family: 'Anybody Variable', system-ui, sans-serif;
+  font-weight: 850;
+  font-stretch: 96%;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 2px;
+}
+a:focus-visible {
+  outline: 3px solid #ffd21f;
+  outline-offset: 4px;
+}
+
+/* still page: the default, and what reduced motion or no WebGL keeps */
+#stage {
+  display: none;
+}
+.beat {
+  min-height: 92svh;
+  padding: 8vh 6vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  background: var(--blue) center / cover no-repeat;
+}
+.beat h1 {
+  font-size: clamp(72px, 19vw, 300px);
+}
+.beat h2 {
+  font-size: clamp(42px, 7vw, 108px);
+  max-width: 12ch;
+}
+.beat p {
+  text-wrap: balance;
+  max-width: 34ch;
+  font-size: clamp(18px, 1.6vw, 23px);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  align-items: center;
+  max-width: none !important;
+}
+.links .main {
+  background: #fff;
+  color: #0b2fae;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 13px 20px;
+  border-radius: 4px;
+}
+.when {
+  font-weight: 700;
+}
+
+/* live: captions are fixed, scroll drives the scene */
+.live #stage {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+}
+.live main {
+  height: 1000vh;
+}
+.live .beat {
+  position: fixed;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+  z-index: 1;
+}
+.live .beat > * + * {
+  margin-top: 16px;
+}
+.live h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.live [data-beat='hero'] {
+  left: 3.4vw;
+  top: 5vh;
+}
+.live [data-beat='hero'] .role {
+  margin: 0;
+  font-family: 'Anybody Variable', system-ui, sans-serif;
+  font-weight: 850;
+  line-height: 1;
+  font-variation-settings: 'wdth' 96;
+  font-size: clamp(27px, 2.7vw, 48px);
+  letter-spacing: -0.02em;
+  max-width: none;
+}
+.live [data-beat='lift'] {
+  left: 3.4vw;
+  bottom: 6vh;
+}
+.live [data-beat='lift'] h2 {
+  max-width: none;
+  font-size: clamp(34px, 5vw, 88px);
+}
+.live [data-beat='flow'] {
+  left: 3.4vw;
+  bottom: 6vh;
+}
+.live [data-beat='flow'] h2 {
+  max-width: 17ch;
+  font-size: clamp(38px, 4vw, 76px);
+}
+.live [data-beat='november'] .num {
+  font-size: clamp(76px, 9.4vw, 172px);
+}
+.live [data-beat='june'],
+.live [data-beat='november'] {
+  left: 3.4vw;
+  bottom: 8vh;
+}
+.live .num {
+  font-size: clamp(76px, 10.4vw, 190px);
+  font-stretch: 80%;
+  font-variant-numeric: tabular-nums;
+}
+.live .when {
+  font-family: 'Anybody Variable', system-ui, sans-serif;
+  font-weight: 850;
+  line-height: 1;
+  font-variation-settings: 'wdth' 96;
+  font-size: clamp(24px, 2.2vw, 40px);
+}
+.live [data-beat='filed'] {
+  left: 3.4vw;
+  bottom: 6vh;
+}
+#veil {
+  position: fixed;
+  inset: 0;
+  background: var(--blue);
+  z-index: 3;
+  transition: opacity 0.7s;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  body {
+    font-size: 17px;
+  }
+  .live .beat {
+    left: 20px !important;
+    right: 20px;
+  }
+  .live [data-beat='hero'] {
+    top: 26px;
+  }
+  .live .beat > * + * {
+    margin-top: 12px;
+  }
+  .live [data-beat='flow'] {
+    max-width: 230px;
+  }
+  .links {
+    gap: 14px 22px;
+  }
+}
+
+/* still: reduced motion or no WebGL. Photographs of the same beats, same words, normal page scroll */
+.cue {
+  display: none;
+  font-weight: 700;
+}
+.live .cue {
+  display: block;
+}
+.still .beat {
+  min-height: 100svh;
+  padding: 5vh 3.4vw 7vh;
+  justify-content: flex-end;
+  background-position: center;
+}
+.still [data-beat='hero'] {
+  justify-content: flex-start;
+}
+.still h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.still .role {
+  font-family: 'Anybody Variable', system-ui, sans-serif;
+  font-weight: 850;
+  line-height: 1;
+  font-size: clamp(27px, 2.7vw, 48px);
+  max-width: none;
+}
+.still .beat h2 {
+  font-size: clamp(38px, 4.6vw, 84px);
+  max-width: 24ch;
+}
+.still .beat[data-beat='lift'] h2 {
+  max-width: none;
+  font-size: clamp(34px, 5vw, 88px);
+}
+.still .when {
+  font-size: clamp(24px, 2.2vw, 40px) !important;
+}
+.still .beat .num {
+  font-size: clamp(76px, 9.4vw, 172px);
+  font-stretch: 80%;
+}
+.still [data-beat='hero'] {
+  background-image: url(/stills/hero-wide.jpg);
+}
+.still [data-beat='lift'] {
+  background-image: url(/stills/lift-wide.jpg);
+}
+.still [data-beat='flow'] {
+  background-image: url(/stills/flow-wide.jpg);
+}
+.still [data-beat='june'] {
+  background-image: url(/stills/june-wide.jpg);
+}
+.still [data-beat='november'] {
+  background-image: url(/stills/november-wide.jpg);
+}
+.still [data-beat='filed'] {
+  background-image: url(/stills/filed-wide.jpg);
+}
+@media (max-aspect-ratio: 1/1) {
+  .still [data-beat='hero'] {
+    background-image: url(/stills/hero-tall.jpg);
+  }
+  .still [data-beat='lift'] {
+    background-image: url(/stills/lift-tall.jpg);
+  }
+  .still [data-beat='flow'] {
+    background-image: url(/stills/flow-tall.jpg);
+  }
+  .still [data-beat='june'] {
+    background-image: url(/stills/june-tall.jpg);
+  }
+  .still [data-beat='november'] {
+    background-image: url(/stills/november-tall.jpg);
+  }
+  .still [data-beat='filed'] {
+    background-image: url(/stills/filed-tall.jpg);
+  }
+  .still .beat {
+    padding: 26px 20px 6vh;
+  }
+  .still [data-beat='flow'] p {
+    max-width: 230px;
+  }
+}
