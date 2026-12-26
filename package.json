@@ -4,6 +4,7 @@
   "private": true,
   "description": "8,204 sheets of paper and one red card sort themselves into a filing wall as you scroll. Three.js, no physics at runtime.",
   "author": "Moiz Ali",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"

@@ -155,4 +155,6 @@ Design and code by [Moiz Ali](https://github.com/moizali-devs), built with Claud
 - [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) by The Hanken Grotesk Project Authors, SIL Open Font License 1.1
 - [Caveat](https://github.com/googlefonts/caveat), the handwriting, by The Caveat Project Authors, SIL Open Font License 1.1
 
-The full licence texts are in [`public/licenses`](public/licenses) and ship with the build. The code in this repository has no licence yet.
+## Licence
+
+The code is [MIT](LICENSE). The three fonts keep their own licence, the SIL Open Font License 1.1. The licence texts for the fonts and Three.js are in [`public/licenses`](public/licenses) and ship with the build.
